@@ -12,7 +12,7 @@ class PersonRequest(
 
     var roleId : Long,
 
-    var cafeteriaId : Long,
+    var cafeteriaId : Long? = null
 
     ) {
 }

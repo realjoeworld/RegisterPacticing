@@ -12,18 +12,28 @@ import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
 
 @RestController
-@RequestMapping("/api/auth/register")
+@RequestMapping("/api/auth")
 class AuthController(
 
     private val authService: AuthService
 
 ) {
 
-    @PostMapping()
+    @PostMapping("/register")
     fun register(@Valid @RequestBody registerRequest: RegisterRequest): ResponseEntity<RegisterResponse> {
         val response =  authService.register(registerRequest)
 
         return ResponseEntity(response, HttpStatus.CREATED)
+    }
+
+    @PostMapping("/login")
+    fun login(
+        @Valid @RequestBody loginRequest: LoginRequest
+    ): ResponseEntity<LoginResponse> {
+
+        val response = authService.login(loginRequest)
+
+        return ResponseEntity.ok(response)
     }
 
 }

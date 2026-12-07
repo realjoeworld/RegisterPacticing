@@ -7,4 +7,6 @@ interface PersonRepository : JpaRepository<Person, Long> {
 
     fun existsByEmail(email : String) : Boolean
 
+    fun findByEmail(email: String): Person?
+
 }

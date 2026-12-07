@@ -1,5 +1,8 @@
 package com.example.RegisterPracticing.auth.service
 
+import com.example.RegisterPracticing.auth.JwtService
+import com.example.RegisterPracticing.auth.LoginRequest
+import com.example.RegisterPracticing.auth.LoginResponse
 import com.example.RegisterPracticing.auth.dto.RegisterRequest
 import com.example.RegisterPracticing.auth.dto.RegisterResponse
 import com.example.RegisterPracticing.cafeteria.entity.Cafeteria
@@ -9,6 +12,8 @@ import com.example.RegisterPracticing.person.repository.PersonRepository
 import com.example.RegisterPracticing.role.repository.RoleRepository
 import jakarta.transaction.Transactional
 import org.springframework.data.repository.findByIdOrNull
+import org.springframework.security.authentication.AuthenticationManager
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken
 import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.stereotype.Service
 
@@ -23,6 +28,9 @@ open class AuthService(
 
     private val cafeteriaRepository: CafeteriaRepository,
 
+    private val authenticationManager: AuthenticationManager,
+
+    private val jwtService: JwtService
 
     )
     {
@@ -82,4 +90,21 @@ open class AuthService(
     }
 
 
+        fun login(loginRequest: LoginRequest): LoginResponse {
+            val authentication = authenticationManager.authenticate(
+                UsernamePasswordAuthenticationToken(
+                    loginRequest.email,
+                    loginRequest.password
+                )
+            )
+
+            val token = jwtService.generateToken(
+                authentication
+            )
+
+            return LoginResponse(
+                accessToken = token
+            )
+
+        }
 }
