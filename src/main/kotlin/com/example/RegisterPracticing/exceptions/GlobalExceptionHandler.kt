@@ -27,4 +27,18 @@ class GlobalExceptionHandler {
             .body("Invalid email or password")
     }
 
+    @ExceptionHandler(InsufficientStockException::class)
+    fun handleInsufficientStock(
+        ex: InsufficientStockException
+    ): ResponseEntity<String> {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.message)
+    }
+
+    @ExceptionHandler(IllegalArgumentException::class)
+    fun handleIllegalArgumentException(
+        ex: IllegalArgumentException
+    ): ResponseEntity<String> {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.message)
+    }
+
 }

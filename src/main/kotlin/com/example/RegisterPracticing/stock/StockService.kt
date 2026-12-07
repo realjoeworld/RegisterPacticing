@@ -13,11 +13,12 @@ class StockService(
         return stockRepository.findAllByCafeteriaId(cafeteriaId)
     }
 
-    fun findStockById(id : Long) : Stock? {
+    fun findStockById(id : Long) : Stock {
         return stockRepository.findById(id).orElseThrow({
-            ResourceNotFoundException("Stock with id: $id")
+            ResourceNotFoundException("Stock with id: $id Not Found")
         })
     }
+
 
 
 

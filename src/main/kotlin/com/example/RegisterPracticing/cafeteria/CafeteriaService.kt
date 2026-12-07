@@ -32,6 +32,7 @@ class CafeteriaService(
 
         return stocks.map {
             itemResponse(
+                it.id,
                 it.item.name,
                 it.item.price,
                 it.quantity

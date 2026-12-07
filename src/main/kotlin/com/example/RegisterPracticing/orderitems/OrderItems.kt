@@ -35,4 +35,4 @@ class OrderItems(
     @JoinColumn(name = "stock_id", nullable = false)
     var stock: Stock
 
-    )
+)
